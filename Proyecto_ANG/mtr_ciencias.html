@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ciencias</title>
+<link rel="stylesheet" href="stylev2.css">
+</head>
+<body>
+    <nav class="bottom-nav" role="navigation" aria-label="Menú principal">
+    <a class="nav-item" href="mtr_mate.html" aria-label="Matematicas">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="red" /></svg>
+        <span>Matemáticas</span>
+    </a>
+
+
+    <a class="nav-item" href="mtr_ciencias.html" aria-label="Ciencias">
+        <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6" fill="orange" /></svg>
+        <span>Ciencias</span>
+    </a>
+
+    <a class="nav-item active" href="index.html" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" fill="blue" /></svg>
+        <span>Menu</span>
+    </a>
+
+    <a class="nav-item" href="mtr_español.html" aria-label="Español">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="yellow" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z" /></svg>
+        <span>Español</span>
+    </a>
+
+
+    <a class="nav-item" href="mtr_ingles.html" aria-label="Ingles">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#ffb7d5" d="M12 21s-7-4.35-9-7a5 5 0 0 1 8-6 5 5 0 0 1 8 6c-2 2.65-9 7-9 7z" /></svg>
+        <span>Inglés</span>
+    </a>
+
+</nav>
+<h1>Ciencias</h1>
+
+<div class="card">
+  <h2>Ciencias Sociales</h2>
+  <p><strong>Definición:</strong> Estudian el comportamiento humano, las sociedades y sus formas de organización.</p>
+  <p><strong>Ramas:</strong> Historia, Sociología, Psicología.</p>
+</div>
+
+<div class="card">
+  <h2>Ciencias Naturales</h2>
+  <p><strong>Definición:</strong> Analizan los fenómenos naturales, las leyes del universo y los seres vivos.</p>
+  <p><strong>Ramas:</strong> Química, Biología, Física.</p>
+</div>
+
+<div class="card">
+        <h2>Notas</h2>
+        <textarea id="notas" class="nota-box" placeholder="Escribe tus notas aquí..."></textarea>
+        <button id="guardar">Guardar notas</button>
+        <p id="mensaje" class="guardado">Notas guardadas ✓</p>
+    </div>
+
+<div class="aprt2">
+        <img src="ciencias.jpg" alt="" srcset="">
+    </div>
+<script>
+function guardarNotas(){
+  const notas = document.getElementById('notas').value;
+  localStorage.setItem('notasCiencias', notas);
+  const msg = document.getElementById('msg');
+  msg.style.display = 'block';
+  setTimeout(()=> msg.style.display='none', 1500);
+}
+window.onload = () => {
+  const guardadas = localStorage.getItem('notasCiencias');
+  if(guardadas) document.getElementById('notas').value = guardadas;
+};
+</script>
+
+</body>
+</html>

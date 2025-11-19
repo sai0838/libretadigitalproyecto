@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stylev2.css">
+    <title>Matematicas</title>
+</head>
+<body>
+    <h1>Matemáticas</h1>
+    <nav class="bottom-nav" role="navigation" aria-label="Menú principal">
+    <a class="nav-item" href="mtr_mate.html" aria-label="Matematicas">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="red" /></svg>
+        <span>Matemáticas</span>
+    </a>
+
+
+    <a class="nav-item" href="mtr_ciencias.html" aria-label="Ciencias">
+        <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6" fill="orange" /></svg>
+        <span>Ciencias</span>
+    </a>
+
+    <a class="nav-item active" href="index.html" aria-label="Menu">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" fill="blue" /></svg>
+        <span>Menu</span>
+    </a>
+
+    <a class="nav-item" href="mtr_español.html" aria-label="Español">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="yellow" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z" /></svg>
+        <span>Español</span>
+    </a>
+
+
+    <a class="nav-item" href="mtr_ingles.html" aria-label="Ingles">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#ffb7d5" d="M12 21s-7-4.35-9-7a5 5 0 0 1 8-6 5 5 0 0 1 8 6c-2 2.65-9 7-9 7z" /></svg>
+        <span>Inglés</span>
+    </a>
+
+</nav>
+    <div class="aprt">
+        <div class="card">
+        <h2>Suma y resta</h2>
+        <p><strong>Definición:</strong> Operaciones básicas donde sumamos cantidades o las disminuimos.</p>
+        <p><strong>Ejemplos:</strong><br> 5 + 3 = 8 <br> 10 - 4 = 6</p>
+    </div>
+
+    <div class="card">
+        <h2>División y multiplicación</h2>
+        <p><strong>Definición:</strong> Multiplicar es repetir una cantidad varias veces. Dividir es repartir en partes iguales.</p>
+        <p><strong>Ejemplos:</strong><br> 4 × 6 = 24 <br> 20 ÷ 5 = 4</p>
+    </div>
+
+    <div class="card">
+        <h2>Fracciones y porcentajes</h2>
+        <p><strong>Definición:</strong> Una fracción representa una parte de un todo. Un porcentaje es una fracción sobre 100.</p>
+        <p><strong>Ejemplos:</strong><br> 1/2 = 0.5 <br> 25% = 0.25</p>
+    </div>
+
+    <div class="card">
+        <h2>Ecuaciones</h2>
+        <p><strong>Definición:</strong> Una ecuación es una igualdad con valores desconocidos que se deben encontrar.</p>
+        <p><strong>Ejemplos:</strong><br> x + 3 = 7 → x = 4 <br> 2x = 10 → x = 5</p>
+    </div>
+
+    <div class="card">
+        <h2>Notas</h2>
+        <textarea id="notas" class="nota-box" placeholder="Escribe tus notas aquí..."></textarea>
+        <button id="guardar">Guardar notas</button>
+        <p id="mensaje" class="guardado">Notas guardadas ✓</p>
+    </div>
+    </div>
+    <div class="aprt2">
+        <img src="matematicas.jpg" alt="" srcset="">
+    </div>
+    <script>
+    const textarea = document.getElementById("notas");
+    const boton = document.getElementById("guardar");
+    const mensaje = document.getElementById("mensaje");
+
+    const guardado = localStorage.getItem("notas_matematicas");
+    if(guardado){ textarea.value = guardado; }
+
+    boton.addEventListener("click", ()=>{
+    localStorage.setItem("notas_matematicas", textarea.value);
+    mensaje.style.display = "block";
+    setTimeout(()=> mensaje.style.display = "none", 2000);
+    });
+    </script>
+</body>
+</html>
